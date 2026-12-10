@@ -32,6 +32,7 @@
   typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
     # =========================[ Line #1 ]=========================
     # os_icon               # os identifier
+    context                 # current machine
     dir                     # current directory
     vcs                     # git status
     # =========================[ Line #2 ]=========================
@@ -80,7 +81,6 @@
     # azure                   # azure account name (https://docs.microsoft.com/en-us/cli/azure)
     # gcloud                  # google cloud cli account and project (https://cloud.google.com/)
     # google_app_cred         # google application credentials (https://cloud.google.com/docs/authentication/production)
-    # context                 # user@hostname
     # nordvpn                 # nordvpn connection status, linux only (https://nordvpn.com/)
     # ranger                  # ranger shell (https://github.com/ranger/ranger)
     # nnn                     # nnn shell (https://github.com/jarun/nnn)
@@ -806,29 +806,31 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_TASKWARRIOR_VISUAL_IDENTIFIER_EXPANSION='⭐'
 
-  ##################################[ context: user@hostname ]##################################
-  # Context color when running with privileges.
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND=178
-  # Context color in SSH without privileges.
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND=180
-  # Default context color (no privileges, no SSH).
-  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=180
-
-  # Context format when running with privileges: bold user@hostname.
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE='%B%n@%m'
-  # Context format when in SSH without privileges: user@hostname.
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_TEMPLATE='%n@%m'
-  # Default context format (no privileges, no SSH): user@hostname.
-  typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%n@%m'
-
-  # Don't show context unless running with privileges or in SSH.
-  # Tip: Remove the next line to always show context.
-  typeset -g POWERLEVEL9K_CONTEXT_{DEFAULT,SUDO}_{CONTENT,VISUAL_IDENTIFIER}_EXPANSION=
-
-  # Custom icon.
-  # typeset -g POWERLEVEL9K_CONTEXT_VISUAL_IDENTIFIER_EXPANSION='⭐'
-  # Custom prefix.
-  # typeset -g POWERLEVEL9K_CONTEXT_PREFIX='%fwith '
+  typeset -g POWERLEVEL9K_ALWAYS_SHOW_CONTEXT=true
+  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=245
+  typeset -g POWERLEVEL9K_CONTEXT_TEMPLATE='%m'
+  case ${(L)${HOST%%.*}} in
+    *macbook*pro*)
+      POWERLEVEL9K_CONTEXT_FOREGROUND=213
+      POWERLEVEL9K_CONTEXT_TEMPLATE='MacBook Pro'
+      ;;
+    argos)
+      POWERLEVEL9K_CONTEXT_FOREGROUND=81
+      POWERLEVEL9K_CONTEXT_TEMPLATE=Argos
+      ;;
+    atlas)
+      POWERLEVEL9K_CONTEXT_FOREGROUND=220
+      POWERLEVEL9K_CONTEXT_TEMPLATE=Atlas
+      ;;
+    lobster)
+      POWERLEVEL9K_CONTEXT_FOREGROUND=203
+      POWERLEVEL9K_CONTEXT_TEMPLATE=Lobster
+      ;;
+    orin)
+      POWERLEVEL9K_CONTEXT_FOREGROUND=114
+      POWERLEVEL9K_CONTEXT_TEMPLATE=Orin
+      ;;
+  esac
 
   ###[ virtualenv: python virtual environment (https://docs.python.org/3/library/venv.html) ]###
   # Python virtual environment color.
